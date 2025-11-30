@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quarterly Earnings – Interactive RevealJS</title>
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link rel="stylesheet" href="https://unpkg.com/reveal.js@5/dist/reveal.css" />
+    <link rel="stylesheet" href="https://unpkg.com/reveal.js@5/dist/theme/black.css" id="theme" />
+    <link rel="stylesheet" href="https://unpkg.com/@highlightjs/cdn-assets@11.9.0/styles/github.min.css" />
+    <style>
+      .email { font-size: 0.9rem; opacity: 0.85; }
+      .kpi { display: flex; gap: 16px; justify-content: center; }
+      .kpi .card { border: 1px solid #888; padding: 12px 16px; border-radius: 8px; }
+    </style>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section>
+          <h2>Quarterly Earnings Report</h2>
+          <p class="email">Contact: 21f3000473@ds.study.iitm.ac.in</p>
+          <p class="fragment">Modern, interactive presentation for stakeholders</p>
+          <div class="kpi">
+            <div class="card fragment">Revenue ↑ 12% YoY</div>
+            <div class="card fragment">EPS ↑ 8% QoQ</div>
+            <div class="card fragment">Cash Flow Stable</div>
+          </div>
+          <aside class="notes">
+            Welcome stakeholders. Introduce agenda: performance highlights, segment details, outlook, and Q&A.
+          </aside>
+        </section>
+        <section data-markdown="slides.md" data-separator="^---$" data-separator-notes="^Note:" data-charset="utf-8">
+        </section>
+        <section>
+          <h3>Data Pipeline (Pseudocode)</h3>
+          <pre><code class="language-python">
+def compute_eps(net_income, shares_outstanding):
+    return net_income / shares_outstanding
+
+def free_cash_flow(cfo, capex):
+    return cfo - capex
+
+eps = compute_eps(1_250_000_000, 500_000_000)
+fcf = free_cash_flow(2_000_000_000, 750_000_000)
+print(eps, fcf)
+          </code></pre>
+          <p class="fragment">Automated reporting improves timeliness and accuracy</p>
+          <aside class="notes">
+            Mention code is illustrative; actual pipelines use governance, validation, and auditing.
+          </aside>
+        </section>
+        <section>
+          <h3>Financial Formulas</h3>
+          <p>Discounted Cash Flow:</p>
+          <p>\[ V = \sum_{t=1}^{T} \frac{FCF_t}{(1 + r)^t} \]</p>
+          <p>Return on Equity:</p>
+          <p>\( ROE = \frac{\text{Net Income}}{\text{Shareholders' Equity}} \)</p>
+          <p class="fragment">WACC and sensitivity analysis guide valuation scenarios</p>
+          <aside class="notes">
+            Briefly define parameters and discuss sensitivity to discount rate r and terminal assumptions.
+          </aside>
+        </section>
+      </div>
+    </div>
+    <script src="https://unpkg.com/reveal.js@5/dist/reveal.js"></script>
+    <script src="https://unpkg.com/reveal.js@5/plugin/markdown/markdown.js"></script>
+    <script src="https://unpkg.com/reveal.js@5/plugin/notes/notes.js"></script>
+    <script src="https://unpkg.com/reveal.js@5/plugin/highlight/highlight.js"></script>
+    <script src="https://unpkg.com/reveal.js@5/plugin/math/math.js"></script>
+    <script>
+      Reveal.initialize({
+        hash: true,
+        slideNumber: true,
+        plugins: [ RevealMarkdown, RevealNotes, RevealHighlight, RevealMath.KaTeX ],
+        math: {
+          katex: 'https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js',
+          katexCss: 'https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css'
+        }
+      });
+    </script>
+  </body>
+</html>
